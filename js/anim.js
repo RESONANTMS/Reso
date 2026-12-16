@@ -15,52 +15,6 @@
     }, { passive: true });
   }
 
-  /* ── 2. CUSTOM CURSOR ── */
-  function initCursor() {
-    if (window.matchMedia('(pointer: coarse)').matches) return; // skip on touch
-    const dot = document.createElement('div');
-    dot.id = 'cursor-dot';
-    dot.style.cssText = 'position:fixed;width:6px;height:6px;background:#C9A96E;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .1s,opacity .3s;mix-blend-mode:normal;';
-    const ring = document.createElement('div');
-    ring.id = 'cursor-ring';
-    ring.style.cssText = 'position:fixed;width:32px;height:32px;border:1px solid rgba(201,169,110,0.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .25s cubic-bezier(.16,1,.3,1),width .25s,height .25s,opacity .3s,border-color .25s;';
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-
-    let mx = -100, my = -100;
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-    }, { passive: true });
-
-    // Lag the ring
-    let rx = -100, ry = -100;
-    function movRing() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(movRing);
-    }
-    movRing();
-
-    // Hover state on interactive elements
-    document.querySelectorAll('a, button, .svc-row, .ind-cell, .sw-item, .eeat-cell, .team-card, .p-cell, .proc-step, .t-card, .faq-btn, .radio-item').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        ring.style.width = '52px'; ring.style.height = '52px';
-        ring.style.borderColor = 'rgba(201,169,110,0.85)';
-        dot.style.transform = 'translate(-50%,-50%) scale(1.8)';
-      });
-      el.addEventListener('mouseleave', () => {
-        ring.style.width = '32px'; ring.style.height = '32px';
-        ring.style.borderColor = 'rgba(201,169,110,0.5)';
-        dot.style.transform = 'translate(-50%,-50%) scale(1)';
-      });
-    });
-
-    document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
-    document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
-  }
-
   /* ── 3. PAGE LOAD REVEAL ── */
   function initPageLoad() {
     const cover = document.createElement('div');
@@ -165,22 +119,7 @@
   }
 
   /* ── 6. MAGNETIC BUTTONS ── */
-  function initMagneticButtons() {
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.querySelectorAll('.btn-gold, .btn-outline, .btn-black, .nav-cta').forEach(btn => {
-      btn.style.transition = btn.style.transition + ',transform .35s cubic-bezier(.16,1,.3,1)';
-      btn.addEventListener('mousemove', e => {
-        const rect = btn.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = (e.clientX - cx) * 0.22;
-        const dy = (e.clientY - cy) * 0.22;
-        btn.style.transform = `translate(${dx}px,${dy}px)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
-    });
-  }
+  function initMagneticButtons() {}
 
   /* ── 7. GOLD RULE GROW ANIMATION ── */
   function initRuleGrow() {
@@ -332,7 +271,6 @@
   /* ── INIT ── */
   function init() {
     initScrollProgress();
-    initCursor();
     initPageLoad();
     initHeroSplit();
     initCounters();
