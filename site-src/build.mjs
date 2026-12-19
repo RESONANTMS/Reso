@@ -417,7 +417,7 @@ ${p.body}
 <div>${logo}<p style="margin-top:20px;max-width:34ch">Accounting and finance operations from Gurugram, India, for businesses and accounting firms worldwide.</p></div>
 <div><h3>Services</h3><ul>${sub.map(x => `<li>${link('')(x)}</li>`).join('')}</ul></div>
 <div><h3>Company</h3><ul>${[...main, ['contact', 'Contact']].map(x => `<li>${link('')(x)}</li>`).join('')}</ul></div>
-<div class="contact"><h3>Contact</h3><a href="mailto:hello@resonantmediasolutions.com" style="overflow-wrap:anywhere">hello@resonantmediasolutions.com</a><br><a href="tel:+12026883949">+1 202 688 3949 (US number)</a><br><a href="tel:+918979399868">+91 8979 399 868 (India)</a><br><a href="https://linkedin.com/company/resonantmediasolutions">LinkedIn</a></div>
+<div class="contact"><h3>Contact</h3><a href="mailto:hello@resonantmediasolutions.com" style="overflow-wrap:anywhere">hello@resonantmediasolutions.com</a><br><a href="tel:+12026883949">+1 202 688 3949 (US number)</a><br><a href="tel:+918979399868">+91 8979 399 868 (India)</a><br><a href="https://www.linkedin.com/company/resonant-finance-operations/">LinkedIn</a></div>
 </div>
 <p class="legal">© ${year} Resonant Media Solutions, Gurugram, Haryana, India. Resonant Finance Operations is the accounting and finance service of Resonant Media Solutions. <a class="text-link" href="privacy.html">Privacy notice</a></p>
 </div></footer>
