@@ -398,7 +398,8 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${a}css/site.css">
-${slug === 'index' ? `<script type="application/ld+json">${org}</script>` : ''}
+${slug === 'index' ? `<meta name="google-site-verification" content="-KVYbYWE0tSIQOXkN-xhQD9CdfjDSNMlcfqV4VMZDh8">
+<script type="application/ld+json">${org}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
