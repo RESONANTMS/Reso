@@ -5,10 +5,10 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://www.resonantmediasolutions.com';
 const year = new Date().getFullYear();
 
-const logo = `<svg width="212" height="42" viewBox="0 0 212 42" fill="none" role="img" aria-label="Resonant Finance Operations"><text x="0" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="22" font-weight="700" fill="#fff">Resonant</text><path d="M0 30L40 30L44 24L49 33L54 19L59 30L165 30" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="169" cy="30" r="2.5" fill="#C9A96E"/><text x="0" y="41" font-family="'Plus Jakarta Sans',sans-serif" font-size="7" font-weight="600" fill="#C9A96E" letter-spacing="2.1">FINANCE OPERATIONS</text></svg>`;
+const logo = a => `<img src="${a}img/logo.svg" width="204" height="50" alt="Resonant Finance Operations">`;
 
 const sub = [['services', 'All services'], ['virtual-cfo', 'Virtual CFO'], ['dedicated-accountants', 'Dedicated accountants'], ['accounting-firms', 'For accounting firms']];
-const main = [['offshore-accounting', 'Why India'], ['process', 'How it works'], ['case-studies', 'Case studies'], ['about', 'About']];
+const main = [['offshore-accounting', 'Why offshore'], ['process', 'How it works'], ['case-studies', 'Case studies'], ['about', 'About']];
 const link = (cur, cls = '') => ([p, t]) => `<a href="${p}.html"${cls ? ` class="${cls}"` : ''}${p === cur ? ' aria-current="page"' : ''}>${t}</a>`;
 
 const cta = (h = 'Tell us what your finance team is stuck on.', p = 'Book a free 30-minute call. We will ask about your books, your software and your deadlines, then tell you plainly whether we can help.') =>
@@ -28,20 +28,20 @@ const closeTable = `<table class="ledger">
 const tz = (zone, city, label, left, us = '') => `<div class="tz${us}" data-tz="${zone}"><div><b>${city}</b><time></time></div><div class="track"><div class="bar" style="left:${left}%;width:37.5%">${label}</div><span class="now" hidden></span></div></div>`;
 const clock = `<div class="clock">
 <div class="clock-h"><h2>Our working day and yours</h2></div>
-${tz('Asia/Kolkata', 'Gurugram, India', 'Our team', 12.5, ' us')}
+${tz('Asia/Kolkata', 'Our team', 'Our day', 12.5, ' us')}
 ${tz('Europe/London', 'London', 'UK day', 35.42)}
 ${tz('America/New_York', 'New York, Toronto', 'Eastern day', 56.25)}
-<p class="small">Each bar is a 9:00 to 18:00 day in that city. UK clients share their morning with us. In New York and Toronto, what you send by evening is worked on overnight.</p>
+<p class="small">Each bar is a 9:00 to 18:00 working day, local time. UK clients share their morning with us. In New York and Toronto, what you send by evening is worked on overnight.</p>
 </div>`;
 
 const pages = {};
 
 pages.index = {
-  title: 'Offshore Accounting & Bookkeeping from India | Resonant Finance Operations',
-  desc: 'An offshore finance team in Gurugram, India. Bookkeeping, AP and AR, month-end close, management reporting, payroll and virtual CFO for businesses and accounting firms in the UK, US and Canada.',
+  title: 'Outsourced Accounting & Finance Team | Resonant Finance Operations',
+  desc: 'Your finance department, extended. Bookkeeping, AP and AR, month-end close, management reporting, payroll and virtual CFO for businesses and accounting firms in the UK, US and Canada.',
   body: `<div class="hero"><div class="wrap">
-<div class="hero-top"><h1>Your finance team, <em>based in India.</em></h1>
-<div><p class="lead">We run bookkeeping, payables, receivables, month-end close and reporting for businesses and accounting firms in the UK, US, Canada and beyond. One team in Gurugram, led by a Chartered Accountant.</p>
+<div class="hero-top"><h1>Your finance department, <em>extended.</em></h1>
+<div><p class="lead">We run bookkeeping, payables, receivables, month-end close and reporting for businesses and accounting firms in the UK, US, Canada and beyond. One team, led by a Chartered Accountant.</p>
 <div class="btns"><a class="btn" href="contact.html">Book a free call</a><a class="btn ghost" href="services.html">See our services</a></div></div></div>
 ${clock}
 </div></div>
@@ -117,7 +117,7 @@ const services = [
 ];
 pages.services = {
   title: 'Accounting & Finance Services | Resonant Finance Operations',
-  desc: 'Outsourced bookkeeping, accounts payable and receivable, month-end close, management accounts, payroll, VAT and GST preparation, audit support and accounting setup from India.',
+  desc: 'Outsourced bookkeeping, accounts payable and receivable, month-end close, management accounts, payroll, VAT and GST preparation, audit support and accounting setup.',
   body: `${phero('Finance services, start to finish', 'Accounting is all we do. Choose the parts you need now and add more when you are ready.')}
 <section style="padding-bottom:40px"><div class="wrap"><h2>Every service at a glance</h2><div class="glance">${services.map(([id, h, , items]) => `<div><h3><a href="#${id}">${h}</a></h3><ul>${items.map(i => `<li>${i[0]}</li>`).join('')}</ul></div>`).join('')}<div><h3><a href="virtual-cfo.html">Virtual CFO</a></h3><ul><li>Cash flow forecasting</li><li>Budgets and variance</li><li>Margin analysis</li><li>Monthly decision meeting</li></ul></div><div><h3><a href="dedicated-accountants.html">Dedicated accountants</a></h3><ul><li>Bookkeeper</li><li>AP or AR specialist</li><li>General ledger accountant</li><li>Management accountant</li></ul></div></div></div></section>
 <section style="padding-top:40px"><div class="wrap">
@@ -139,7 +139,7 @@ ${cta('Not sure which services you need?', 'Describe what is going wrong today. 
 };
 
 pages['virtual-cfo'] = {
-  title: 'Virtual CFO Services from India | Resonant Finance Operations',
+  title: 'Virtual CFO Services | Resonant Finance Operations',
   desc: 'Cash flow forecasting, budgeting, board reporting and finance advice for growing businesses that are not ready for a full-time CFO.',
   body: `${phero('A CFO’s view, <em>without the full-time hire</em>', 'Good bookkeeping tells you what happened. A virtual CFO helps you decide what to do next: what you can afford, when cash gets tight and which parts of the business make money.')}
 <section><div class="wrap split">
@@ -159,9 +159,9 @@ ${cta('Bring us the decision you are weighing up.', 'In a free 30-minute call we
 };
 
 pages['dedicated-accountants'] = {
-  title: 'Hire Dedicated Offshore Accountants in India | Resonant Finance Operations',
-  desc: 'Add named bookkeepers and accountants in India to your finance team. They work in your systems, with review, cover and management provided by Resonant.',
-  body: `${phero('Accountants in India, <em>working as your team</em>', 'Add a bookkeeper, an AP or AR specialist or a management accountant who works only for you. You direct the work. We handle hiring, supervision, review and cover.')}
+  title: 'Hire Dedicated Offshore Accountants | Resonant Finance Operations',
+  desc: 'Add named bookkeepers and accountants to your finance team. They work in your systems, with review, cover and management provided by Resonant.',
+  body: `${phero('Dedicated accountants, <em>working as your team</em>', 'Add a bookkeeper, an AP or AR specialist or a management accountant who works only for you. You direct the work. We handle hiring, supervision, review and cover.')}
 <section><div class="wrap split">
 <div><h2>People you can add</h2></div>
 <ul class="rows">
@@ -179,7 +179,7 @@ ${cta('Tell us the role you need to fill.', 'Share the tasks, the software and t
 
 pages['accounting-firms'] = {
   title: 'Outsourced Accounting for CPA & Accounting Firms | Resonant Finance Operations',
-  desc: 'White-label bookkeeping, month-end and year-end preparation for accounting and CPA firms in the UK, US and Canada, delivered by a team in India.',
+  desc: 'White-label bookkeeping, month-end and year-end preparation for accounting and CPA firms in the UK, US and Canada.',
   body: `${phero('Extra capacity for your firm, <em>behind your brand</em>', 'Take on more clients without stretching your staff. We prepare the work in your systems and your templates. You review it, sign it and keep the client relationship.')}
 <section><div class="wrap split">
 <div><h2>Work firms pass to us</h2></div>
@@ -202,12 +202,12 @@ ${cta('How many client files are waiting?', 'Tell us the volume, software and de
 };
 
 pages['offshore-accounting'] = {
-  title: 'Why Offshore Accounting from India Works | Resonant Finance Operations',
-  desc: 'How Resonant delivers accounting from Gurugram, India to clients in the UK, US and Canada: time zones, qualifications, quality review and data security.',
-  body: `${phero('Based in Gurugram. <em>Working worldwide.</em>', 'We are an Indian company with an Indian team, and we serve clients abroad from here. This page explains how that works, what stays with you and how your data is protected.')}
+  title: 'Why Offshore Accounting Works | Resonant Finance Operations',
+  desc: 'How Resonant delivers offshore accounting to clients in the UK, US and Canada: time zones, qualifications, quality review and data security.',
+  body: `${phero('Offshore accounting, <em>done properly</em>', 'Our team works remotely with clients in the UK, US and Canada. This page explains how that works, what stays with you and how your data is protected.')}
 <section><div class="wrap">${clock.replace('class="clock"', 'class="clock" style="margin-top:0"')}</div></section>
 <section class="band"><div class="wrap split">
-<div><h2>Why clients choose India</h2></div>
+<div><h2>Why clients work with us</h2></div>
 <ul class="rows">
 <li><h3>Qualified people</h3><p>India trains a large number of accountants each year, many with experience of UK and US clients. Our accounting lead is a Chartered Accountant with five years at Deloitte.</p></li>
 <li><h3>Lower cost</h3><p>Salaries and overheads are lower than in London, New York or Toronto. You pay for skilled time without paying for a local office around it.</p></li>
@@ -224,10 +224,10 @@ pages['offshore-accounting'] = {
 <li><strong>You release payments.</strong> We prepare payment runs. Approval stays with you.</li>
 </ul></div></section>
 <section class="band"><div class="wrap split even">
-<div><h2>What we do from India</h2><ul class="ticks" style="margin-top:24px"><li>Bookkeeping, payables and receivables</li><li>Month-end close and management reporting</li><li>Payroll processing and return preparation</li><li>Audit schedules and working papers</li><li>Forecasting and virtual CFO support</li></ul></div>
+<div><h2>What we do for you</h2><ul class="ticks" style="margin-top:24px"><li>Bookkeeping, payables and receivables</li><li>Month-end close and management reporting</li><li>Payroll processing and return preparation</li><li>Audit schedules and working papers</li><li>Forecasting and virtual CFO support</li></ul></div>
 <div><h2>What stays local</h2><ul class="ticks" style="margin-top:24px"><li>Statutory audit opinions</li><li>Filings that need a locally licensed signatory</li><li>Legal and formal tax opinions</li><li>Bank payment approvals</li></ul><p style="margin-top:18px">We work alongside your local accountant, auditor or tax adviser and give them what they need.</p></div>
 </div></section>
-${cta('Meet the people who would do the work.', 'Join a video call with our team in Gurugram and ask us anything about how this would run.')}`
+${cta('Meet the people who would do the work.', 'Join a video call with our team and ask us anything about how this would run.')}`
 };
 
 pages.process = {
@@ -299,9 +299,9 @@ ${cta('Does one of these sound like you?', 'Tell us which, and we will explain h
 };
 
 pages.about = {
-  title: 'About Us: Finance Team in Gurugram, India | Resonant Finance Operations',
-  desc: 'Resonant Finance Operations is an accounting and finance team in Gurugram, India, serving businesses and accounting firms in the UK, US, Canada and beyond.',
-  body: `${phero('An Indian finance team with <em>clients abroad</em>', 'Resonant is based in Gurugram, near Delhi. Our team of 10 to 12 handles accounting for companies in other countries, and everything we do is finance work.')}
+  title: 'About Us | Resonant Finance Operations',
+  desc: 'Resonant Finance Operations is an accounting and finance team serving businesses and accounting firms in the UK, US, Canada and beyond.',
+  body: `${phero('A finance team <em>built on good habits</em>', 'Resonant is based in Gurugram, near Delhi. Our team of 10 to 12 handles accounting for companies in other countries, and everything we do is finance work.')}
 <section><div class="wrap split">
 <div><h2>What we believe</h2></div>
 <div class="prose lead"><p>Most owners do not want more accounting. They want to open a report, trust it and get on with running the business.</p><p>That takes ordinary things done well every month: bills entered on time, accounts reconciled, a second pair of eyes and a deadline that holds. We have built our team around those habits.</p><p>We are also open about where we are. You are hiring a team in India, so you should know who they are, how they are supervised and what they will not do.</p></div>
@@ -322,7 +322,7 @@ ${cta('Talk to us before you decide anything.', 'A free 30-minute call with the 
 const opt = a => a.map(x => `<option>${x}</option>`).join('');
 pages.contact = {
   title: 'Book a Free Call | Resonant Finance Operations',
-  desc: 'Book a free 30-minute call with our finance team in Gurugram, India, or send us details of your accounting needs.',
+  desc: 'Book a free 30-minute call with our finance team, or send us details of your accounting needs.',
   body: `${phero('Book a free <em style="white-space:nowrap">30-minute call</em>', 'Tell us a little about your books. We reply within one business day with a suggested time.', false)}
 <section><div class="wrap split contact-g">
 <div>
@@ -374,7 +374,7 @@ pages.privacy = {
 
 pages['404'] = { title: 'Page not found | Resonant Finance Operations', desc: 'This page could not be found.', noindex: true, body: `<div class="phero" style="border:0"><div class="wrap"><h1>That page is not here</h1><p class="lead">It may have moved when we rebuilt the site. These links should help.</p><div class="btns"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/services">See our services</a></div></div></div>` };
 
-const org = JSON.stringify({ '@context': 'https://schema.org', '@type': 'AccountingService', name: 'Resonant Finance Operations', url: SITE, email: 'hello@resonantmediasolutions.com', telephone: '+12026883949', description: pages.index.desc, areaServed: ['GB', 'US', 'CA', 'IN'], address: { '@type': 'PostalAddress', streetAddress: '1st Floor, R.K. House, Ward 30, Block B, Rajendra Park, Sector 105', addressLocality: 'Gurugram', addressRegion: 'Haryana', postalCode: '122001', addressCountry: 'IN' } });
+const org = JSON.stringify({ '@context': 'https://schema.org', '@type': 'AccountingService', name: 'Resonant Finance Operations', url: SITE, logo: SITE + '/img/icon.png', image: SITE + '/img/share.png', email: 'hello@resonantmediasolutions.com', telephone: '+12026883949', description: pages.index.desc, areaServed: ['GB', 'US', 'CA', 'IN'], address: { '@type': 'PostalAddress', streetAddress: '1st Floor, R.K. House, Ward 30, Block B, Rajendra Park, Sector 105', addressLocality: 'Gurugram', addressRegion: 'Haryana', postalCode: '122001', addressCountry: 'IN' } });
 
 const shell = (slug, p) => {
   const url = SITE + (slug === 'index' ? '/' : '/' + slug), a = slug === '404' ? '/' : '';
@@ -393,7 +393,8 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:image" content="${SITE}/img/share.png">
 <meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M3 18h7l3-6 4 13 4-19 3 12h5' fill='none' stroke='%23C9A96E' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="icon" href="${a}img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${a}img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -404,7 +405,7 @@ ${slug === 'index' ? `<meta name="google-site-verification" content="-KVYbYWE0tS
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="nav-in">
-<a class="logo" href="${a}index.html">${logo}</a>
+<a class="logo" href="${a}index.html">${logo(a)}</a>
 <nav class="links" aria-label="Main"><div class="drop"><a href="services.html"${sub.some(s => s[0] === slug) ? ' aria-current="true"' : ''}>Services</a><div class="menu">${sub.map(link(slug)).join('')}</div></div>${main.map(link(slug)).join('')}<a class="btn" href="contact.html">Book a free call</a></nav>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
@@ -414,7 +415,7 @@ ${p.body}
 </main>
 <footer><div class="wrap">
 <div class="fgrid">
-<div>${logo}<p style="margin-top:20px;max-width:34ch">Accounting and finance operations from Gurugram, India, for businesses and accounting firms worldwide.</p></div>
+<div>${logo(a)}<p style="margin-top:20px;max-width:34ch">Accounting and finance operations for businesses and accounting firms worldwide.</p></div>
 <div><h3>Services</h3><ul>${sub.map(x => `<li>${link('')(x)}</li>`).join('')}</ul></div>
 <div><h3>Company</h3><ul>${[...main, ['contact', 'Contact']].map(x => `<li>${link('')(x)}</li>`).join('')}</ul></div>
 <div class="contact"><h3>Contact</h3><a href="mailto:hello@resonantmediasolutions.com" style="overflow-wrap:anywhere">hello@resonantmediasolutions.com</a><br><a href="tel:+12026883949">+1 202 688 3949 (US number)</a><br><a href="tel:+918979399868">+91 8979 399 868 (India)</a><br><a href="https://www.linkedin.com/company/resonant-finance-operations/">LinkedIn</a></div>
