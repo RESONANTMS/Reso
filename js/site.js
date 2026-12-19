@@ -95,7 +95,7 @@
       var ok = document.getElementById('form-ok'); ok.hidden = false; ok.focus();
     } catch (err) {
       btn.disabled = false; btn.textContent = 'Send enquiry';
-      msg.textContent = 'Your enquiry was not sent. Please try again, or email aman@resonantmediasolutions.com.';
+      msg.textContent = 'Your enquiry was not sent. Please try again, or email hello@resonantmediasolutions.com.';
     }
   });
 })();

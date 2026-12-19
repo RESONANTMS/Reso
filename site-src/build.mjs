@@ -309,8 +309,8 @@ pages.about = {
 <section class="band"><div class="wrap">
 <div class="head"><h2>Who leads the work</h2></div>
 <div class="grid2">
-<div class="cell"><div class="person"><div class="mono" aria-hidden="true">AS</div><div><h3>Aman Sharma</h3><p class="role">Founder</p><p>Aman founded Resonant and is your first point of contact. Aman agrees the scope, the fee and the way we will work together.</p><p><a class="text-link" href="mailto:aman@resonantmediasolutions.com">Email Aman</a></p></div></div></div>
-<div class="cell"><div class="person"><div class="mono" aria-hidden="true">SM</div><div><h3>Samanyu Malik</h3><p class="role">Chartered Accountant</p><p>Samanyu leads our accounting work after five years at Deloitte, and has experience with UK and US clients.</p><p><a class="text-link" href="mailto:samanyu@resonantmediasolutions.com">Email Samanyu</a></p></div></div></div>
+<div class="cell"><div class="person"><div class="mono" aria-hidden="true">AS</div><div><h3>Aman Sharma</h3><p class="role">Founder</p><p>Aman founded Resonant and is your first point of contact. Aman agrees the scope, the fee and the way we will work together.</p></div></div></div>
+<div class="cell"><div class="person"><div class="mono" aria-hidden="true">SM</div><div><h3>Samanyu Malik</h3><p class="role">Chartered Accountant</p><p>Samanyu leads our accounting work after five years at Deloitte, and has experience with UK and US clients.</p></div></div></div>
 </div></div></section>
 <section><div class="wrap split">
 <div><h2>Where to find us</h2></div>
@@ -349,8 +349,7 @@ pages.contact = {
 <div>
 <h2 style="font-size:34px">Contact us directly</h2>
 <dl class="facts" style="margin-top:20px">
-<div><dt>New enquiries: Aman Sharma</dt><dd><a class="text-link" href="mailto:aman@resonantmediasolutions.com" style="overflow-wrap:anywhere">aman@resonantmediasolutions.com</a></dd></div>
-<div><dt>Accounting questions: Samanyu Malik</dt><dd><a class="text-link" href="mailto:samanyu@resonantmediasolutions.com" style="overflow-wrap:anywhere">samanyu@resonantmediasolutions.com</a></dd></div>
+<div><dt>Email</dt><dd><a class="text-link" href="mailto:hello@resonantmediasolutions.com" style="overflow-wrap:anywhere">hello@resonantmediasolutions.com</a></dd></div>
 <div><dt>US phone number</dt><dd><a href="tel:+12026883949">+1 202 688 3949</a></dd></div>
 <div><dt>India phone number</dt><dd><a href="tel:+918979399868">+91 8979 399 868</a></dd></div>
 <div><dt>Office</dt><dd>1st Floor, R.K. House, Ward 30, Block B, Rajendra Park, Sector 105, Gurugram, Haryana 122001, India</dd></div>
@@ -369,13 +368,13 @@ pages.privacy = {
 <li><h3>What we collect</h3><p>The details you enter in the enquiry form, or send us by email or phone: usually your name, contact details, company and accounting needs. The form also tells us which website referred you and which of our pages you visited first and last.</p></li>
 <li><h3>Why we use it</h3><p>To reply to you, arrange a call and prepare a proposal if you ask for one. We do not sell your details.</p></li>
 <li><h3>Who handles it</h3><p>Web3Forms delivers the enquiry form to our email, and we keep our list of enquiries in Google Sheets. Vercel hosts this website, and Google Fonts supplies its typefaces, so both receive basic technical data such as your IP address. Our team reads enquiries in India.</p></li>
-<li><h3>Your choices</h3><p>You can ask to see, correct or delete the details we hold about you. Email <a class="text-link" href="mailto:aman@resonantmediasolutions.com" style="overflow-wrap:anywhere">aman@resonantmediasolutions.com</a>.</p></li>
+<li><h3>Your choices</h3><p>You can ask to see, correct or delete the details we hold about you. Email <a class="text-link" href="mailto:hello@resonantmediasolutions.com" style="overflow-wrap:anywhere">hello@resonantmediasolutions.com</a>.</p></li>
 </ul></div></section>`
 };
 
 pages['404'] = { title: 'Page not found | Resonant Finance Operations', desc: 'This page could not be found.', noindex: true, body: `<div class="phero" style="border:0"><div class="wrap"><h1>That page is not here</h1><p class="lead">It may have moved when we rebuilt the site. These links should help.</p><div class="btns"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/services">See our services</a></div></div></div>` };
 
-const org = JSON.stringify({ '@context': 'https://schema.org', '@type': 'AccountingService', name: 'Resonant Finance Operations', url: SITE, email: 'aman@resonantmediasolutions.com', telephone: '+12026883949', description: pages.index.desc, areaServed: ['GB', 'US', 'CA', 'IN'], address: { '@type': 'PostalAddress', streetAddress: '1st Floor, R.K. House, Ward 30, Block B, Rajendra Park, Sector 105', addressLocality: 'Gurugram', addressRegion: 'Haryana', postalCode: '122001', addressCountry: 'IN' } });
+const org = JSON.stringify({ '@context': 'https://schema.org', '@type': 'AccountingService', name: 'Resonant Finance Operations', url: SITE, email: 'hello@resonantmediasolutions.com', telephone: '+12026883949', description: pages.index.desc, areaServed: ['GB', 'US', 'CA', 'IN'], address: { '@type': 'PostalAddress', streetAddress: '1st Floor, R.K. House, Ward 30, Block B, Rajendra Park, Sector 105', addressLocality: 'Gurugram', addressRegion: 'Haryana', postalCode: '122001', addressCountry: 'IN' } });
 
 const shell = (slug, p) => {
   const url = SITE + (slug === 'index' ? '/' : '/' + slug), a = slug === '404' ? '/' : '';
@@ -417,7 +416,7 @@ ${p.body}
 <div>${logo}<p style="margin-top:20px;max-width:34ch">Accounting and finance operations from Gurugram, India, for businesses and accounting firms worldwide.</p></div>
 <div><h3>Services</h3><ul>${sub.map(x => `<li>${link('')(x)}</li>`).join('')}</ul></div>
 <div><h3>Company</h3><ul>${[...main, ['contact', 'Contact']].map(x => `<li>${link('')(x)}</li>`).join('')}</ul></div>
-<div class="contact"><h3>Contact</h3><a href="mailto:aman@resonantmediasolutions.com" style="overflow-wrap:anywhere">aman@resonantmediasolutions.com</a><br><a href="tel:+12026883949">+1 202 688 3949 (US number)</a><br><a href="tel:+918979399868">+91 8979 399 868 (India)</a><br><a href="https://linkedin.com/company/resonantmediasolutions">LinkedIn</a></div>
+<div class="contact"><h3>Contact</h3><a href="mailto:hello@resonantmediasolutions.com" style="overflow-wrap:anywhere">hello@resonantmediasolutions.com</a><br><a href="tel:+12026883949">+1 202 688 3949 (US number)</a><br><a href="tel:+918979399868">+91 8979 399 868 (India)</a><br><a href="https://linkedin.com/company/resonantmediasolutions">LinkedIn</a></div>
 </div>
 <p class="legal">© ${year} Resonant Media Solutions, Gurugram, Haryana, India. Resonant Finance Operations is the accounting and finance service of Resonant Media Solutions. <a class="text-link" href="privacy.html">Privacy notice</a></p>
 </div></footer>
