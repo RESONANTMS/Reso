@@ -1,611 +1,74 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finance Operations Partnership — Resonant Media Solutions</title>
-  <meta name="description" content="A dedicated finance operations partner for investment firms, management companies, and B2B scale-ups. Reliable reporting, audit readiness, and scalable financial processes.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root{--black:#000;--surface:#0a0a0a;--s2:#111;--border:rgba(255,255,255,0.07);--bl:rgba(255,255,255,0.12);--gold:#C9A96E;--gl:#DFC28E;--white:#fff;--g1:#AAAAAA;--g2:#666;--g3:#2a2a2a;--g4:#141414;}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    body{background:var(--black);color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;overflow-x:hidden;}
-    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
-    a{text-decoration:none;color:inherit;}
-    /* NAV */
-    .nav{position:fixed;top:0;left:0;right:0;z-index:100;border-bottom:1px solid var(--border);background:rgba(0,0,0,0.95);backdrop-filter:blur(20px);}
-    .nav-inner{max-width:1400px;margin:0 auto;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;}
-    .logo{display:flex;align-items:center;gap:12px;}
-    .logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:14px;letter-spacing:0.2em;text-transform:uppercase;color:var(--white);}
-    .nav-links{display:flex;align-items:center;gap:36px;margin-left:56px;}
-    .mob-btn{display:none;align-items:center;justify-content:center;background:none;border:1px solid var(--border);cursor:pointer;color:var(--g1);padding:7px 9px;border-radius:1px;transition:border-color .2s,color .2s;}.mob-btn:hover{border-color:var(--gold);color:var(--white);}
-    .mob-overlay{display:none;position:fixed;inset:0;z-index:9998;background:#000;flex-direction:column;}.mob-overlay.open{display:flex;}
-    .mob-overlay-inner{display:flex;flex-direction:column;height:100%;padding:0 32px 40px;}.mob-top{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0;}.mob-close{background:none;border:1px solid var(--border);cursor:pointer;color:var(--g1);padding:7px 9px;border-radius:1px;line-height:1;}
-    .mob-nav{display:flex;flex-direction:column;gap:0;margin-top:8px;flex:1;overflow-y:auto;}.mob-nav-link{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--g1);padding:16px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;text-decoration:none;transition:color .2s;}.mob-nav-link:hover,.mob-nav-link.active{color:var(--white);}
-    .mob-svc-btn{width:100%;background:none;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--white);padding:16px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;text-align:left;}
-    .mob-svc-arrow{transition:transform .3s cubic-bezier(.16,1,.3,1);}.mob-svc-sub{display:none;flex-direction:column;padding-left:16px;}.mob-svc-sub.open{display:flex;}.mob-svc-sub a{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);text-decoration:none;transition:color .2s;}.mob-svc-sub a:hover,.mob-svc-sub a.active{color:var(--gold);}
-    .mob-footer{border-top:1px solid var(--border);padding-top:28px;display:flex;flex-direction:column;gap:12px;}.mob-offices{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--g2);}
-    .nav-link{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--g1);transition:color .2s;position:relative;}
-    .nav-link:hover,.nav-link.active{color:var(--white);}
-    .nav-cta{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:10px 22px;border-radius:1px;transition:background .2s;}
-    .nav-cta:hover{background:var(--gl);}
-    /* DROPDOWN */
-    .nav-dropdown{position:relative;}
-    .nav-dropdown-menu{display:none;position:absolute;top:100%;left:-20px;background:rgba(0,0,0,.97);border:1px solid var(--border);min-width:220px;padding:8px 0;z-index:200;}
-    .nav-dropdown:hover .nav-dropdown-menu{display:block;}
-    .nav-dropdown-menu a{display:block;padding:10px 20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g1);transition:color .15s,background .15s;}
-    .nav-dropdown-menu a:hover{color:var(--white);background:rgba(201,169,110,.06);}
-    .nav-dropdown-menu a.active{color:var(--gold);}
-    /* BUTTONS */
-    .btn-gold{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--black);padding:14px 32px;border-radius:1px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;transition:all .25s;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
-    .btn-gold:hover{background:var(--gl);transform:translateY(-1px);}
-    .btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--white);padding:13px 32px;border-radius:1px;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;transition:all .25s;border:1px solid rgba(255,255,255,0.18);}
-    .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
-    .btn-black{display:inline-flex;align-items:center;gap:10px;background:var(--black);color:var(--white);padding:14px 32px;border-radius:1px;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;transition:all .25s;font-family:'Plus Jakarta Sans',sans-serif;}
-    .btn-black:hover{background:#111;transform:translateY(-1px);}
-    /* REVEAL */
-    .reveal{opacity:0;transform:translateY(20px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
-    .reveal.in{opacity:1;transform:translateY(0);}
-    .reveal-l{opacity:0;transform:translateX(-20px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
-    .reveal-l.in{opacity:1;transform:translateX(0);}
-    .d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
-    @keyframes heroUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
-    .hero-anim{animation:heroUp .9s cubic-bezier(.16,1,.3,1) both;}
-    .ha1{animation-delay:.1s;}.ha2{animation-delay:.25s;}.ha3{animation-delay:.4s;}.ha4{animation-delay:.55s;}
-    /* LAYOUT */
-    .container{max-width:1400px;margin:0 auto;padding:0 48px;}
-    .eyebrow{font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);}
-    .rule-gold{width:36px;height:1px;background:var(--gold);margin-bottom:28px;}
-    section{padding:104px 0;}
-    /* HERO */
-    .page-hero{padding:148px 0 88px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
-    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 20% 50%,rgba(201,169,110,.06) 0%,transparent 65%);pointer-events:none;}
-    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;}
-    /* PRINCIPLE STRIP */
-    .principle-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:72px;}
-    .ps-cell{background:var(--black);padding:32px 36px;position:relative;}
-    .ps-num{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:300;color:var(--gold);letter-spacing:.08em;margin-bottom:10px;}
-    .ps-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--white);margin-bottom:10px;line-height:1.2;}
-    .ps-body{font-size:12px;color:var(--g1);line-height:1.8;}
-    /* TWO-COL LAYOUT */
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
-    .two-col-panel{background:var(--black);padding:52px 48px;}
-    /* MODEL STEPS */
-    .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
-    .model-card{background:var(--black);padding:36px 32px;transition:background .25s;}
-    .model-card:hover{background:var(--surface);}
-    .model-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;line-height:1;color:var(--g3);margin-bottom:16px;transition:color .25s;}
-    .model-card:hover .model-num{color:rgba(201,169,110,.3);}
-    .model-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--white);margin-bottom:10px;}
-    .model-body{font-size:12px;color:var(--g1);line-height:1.85;margin-bottom:16px;}
-    .model-list{list-style:none;}
-    .model-list li{font-size:11px;color:var(--g2);padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:flex-start;}
-    .model-list li:last-child{border-bottom:none;}
-    .model-list li::before{content:'→';color:var(--gold);flex-shrink:0;}
-    /* FLOW DIAGRAM */
-    .flow-chain{display:flex;flex-direction:column;align-items:center;gap:0;}
-    .flow-node{width:100%;max-width:480px;background:var(--g4);border:1px solid var(--border);padding:18px 28px;display:flex;align-items:center;gap:20px;transition:border-color .2s;}
-    .flow-node:hover{border-color:rgba(201,169,110,.25);}
-    .flow-node.highlight{background:var(--gold);border-color:var(--gold);}
-    .flow-node-num{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--g2);min-width:24px;}
-    .flow-node.highlight .flow-node-num{color:rgba(0,0,0,.5);}
-    .flow-node-label{font-size:13px;font-weight:500;color:var(--white);}
-    .flow-node.highlight .flow-node-label{color:var(--black);}
-    .flow-node-sub{font-size:10px;color:var(--g2);margin-top:2px;letter-spacing:.04em;}
-    .flow-node.highlight .flow-node-sub{color:rgba(0,0,0,.55);}
-    .flow-arrow{width:1px;height:22px;background:var(--g3);position:relative;display:flex;justify-content:center;}
-    .flow-arrow::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--g3);}
-    .flow-arrow.gold-arrow{background:var(--gold);}
-    .flow-arrow.gold-arrow::after{border-top-color:var(--gold);}
-    /* SCOPE TABLE */
-    .scope-table{width:100%;border-collapse:collapse;}
-    .scope-table tr{border-bottom:1px solid var(--border);}
-    .scope-table tr:last-child{border-bottom:none;}
-    .scope-table td{padding:14px 0;font-size:12px;vertical-align:top;}
-    .scope-table td:first-child{color:var(--gold);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;min-width:180px;padding-right:24px;}
-    .scope-table td:last-child{color:var(--g1);line-height:1.7;}
-    /* ICP */
-    .icp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
-    .icp-card{background:var(--black);padding:36px 32px;transition:background .2s;}
-    .icp-card:hover{background:var(--surface);}
-    .icp-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--white);margin-bottom:12px;}
-    .icp-body{font-size:12px;color:var(--g1);line-height:1.8;margin-bottom:16px;}
-    .icp-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;}
-    /* GOVERNANCE */
-    .gov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
-    .gov-cell{background:var(--black);padding:28px 26px;}
-    .gov-step{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
-    .gov-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--white);margin-bottom:8px;}
-    .gov-body{font-size:11px;color:var(--g2);line-height:1.75;}
-    /* PULL QUOTE */
-    .pull-quote{border-left:2px solid var(--gold);padding:0 0 0 36px;}
-    .pull-quote blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.8vw,34px);font-weight:300;color:var(--white);line-height:1.5;font-style:italic;margin-bottom:24px;}
-    /* CTA BAND */
-    .cta-band{background:var(--gold);padding:88px 48px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;}
-    .cta-band h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,58px);font-weight:400;color:var(--black);line-height:1.08;max-width:680px;}
-    /* FOOTER */
-    .footer{background:var(--surface);border-top:1px solid var(--border);}
-    .footer-inner{max-width:1400px;margin:0 auto;padding:28px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
-    .f-copy{font-size:11px;color:var(--g2);}
-    .f-link{font-size:11px;color:var(--g1);margin-left:24px;transition:color .2s;}
-    .f-link:hover{color:var(--white);}
-    /* CREDENTIAL BAR */
-    .cred-bar{background:var(--g4);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;}
-    .cred-inner{display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
-    .cred-item{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--g2);}
-    .cred-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
-    @media(max-width:1024px){
-      .nav-inner{padding:0 24px;}.container{padding:0 24px;}
-      .nav-links{display:none;}.nav-cta{display:none;}.mob-btn{display:flex;}
-      .principle-strip{grid-template-columns:1fr;}
-      .two-col{grid-template-columns:1fr;}
-      .model-grid{grid-template-columns:repeat(2,1fr);}
-      .icp-grid{grid-template-columns:1fr;}
-      .gov-grid{grid-template-columns:repeat(2,1fr);}
-      .pricing-grid{grid-template-columns:1fr;}
-    }
-    @media(max-width:768px){
-      .model-grid{grid-template-columns:1fr;}
-      .gov-grid{grid-template-columns:1fr;}
-      .cta-band{padding:56px 24px;}
-      .footer-inner{padding:20px 24px;}
-      section{padding:72px 0;}
-      .two-col-panel{padding:36px 28px;}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .reveal,.reveal-l{opacity:1!important;transform:none!important;transition:none!important;}
-      .hero-anim{animation:none!important;opacity:1!important;}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Offshore Accounting from India Works | Resonant Finance Operations</title>
+<meta name="description" content="How Resonant delivers accounting from Gurugram, India to clients in the UK, US and Canada: time zones, qualifications, quality review and data security.">
+<link rel="canonical" href="https://www.resonantmediasolutions.com/offshore-accounting">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Why Offshore Accounting from India Works | Resonant Finance Operations">
+<meta property="og:description" content="How Resonant delivers accounting from Gurugram, India to clients in the UK, US and Canada: time zones, qualifications, quality review and data security.">
+<meta property="og:url" content="https://www.resonantmediasolutions.com/offshore-accounting">
+<meta property="og:image" content="https://www.resonantmediasolutions.com/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M3 18h7l3-6 4 13 4-19 3 12h5' fill='none' stroke='%23C9A96E' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+
 </head>
 <body>
-
-<!-- NAV -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="logo">
-      <svg width="190" height="42" viewBox="0 0 190 42" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="22" font-weight="700" fill="#ffffff">Resonant</text><path d="M0 30 L40 30 L44 23 L50 37 L54 19 L59 30 L165 30" stroke="#C9A96E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="169" cy="30" r="2.5" fill="#C9A96E"/><text x="0" y="41" font-family="'Plus Jakarta Sans',sans-serif" font-size="6.5" font-weight="500" fill="#C9A96E" letter-spacing="3">MEDIA SOLUTIONS</text></svg>
-    </a>
-    <div class="nav-links">
-      <a href="index.html" class="nav-link">Home</a>
-      <div class="nav-dropdown">
-        <a class="nav-link active" style="cursor:default;">Services &#9662;</a>
-        <div class="nav-dropdown-menu">
-          <a href="services.html">Marketing</a>
-          <a href="staff-augmentation.html">Staff Augmentation</a>
-          <a href="offshore-accounting.html" class="active">Finance Operations</a>
-        </div>
-      </div>
-      <a href="process.html" class="nav-link">Process</a>
-      <a href="case-studies.html" class="nav-link">Case Studies</a>
-      <a href="about.html" class="nav-link">About</a>
-      <a href="contact.html" class="nav-link">Contact</a>
-    </div>
-    <div style="display:flex;align-items:center;gap:16px;">
-      <a href="contact.html" class="nav-cta">Request a Proposal</a>
-      <button class="mob-btn" id="mob-toggle" aria-label="Open menu" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-      </button>
-    </div>
-  </div>
-</nav>
-<div class="mob-overlay" id="mob-overlay">
-  <div class="mob-overlay-inner">
-    <div class="mob-top">
-      <a href="index.html" class="logo"><svg width="170" height="38" viewBox="0 0 190 42" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="22" font-weight="700" fill="#ffffff">Resonant</text><path d="M0 30 L40 30 L44 23 L50 37 L54 19 L59 30 L165 30" stroke="#C9A96E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="169" cy="30" r="2.5" fill="#C9A96E"/><text x="0" y="41" font-family="'Plus Jakarta Sans',sans-serif" font-size="6.5" font-weight="500" fill="#C9A96E" letter-spacing="3">MEDIA SOLUTIONS</text></svg></a>
-      <button class="mob-close" id="mob-close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    </div>
-    <nav class="mob-nav">
-      <a href="index.html" class="mob-nav-link">Home <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <button class="mob-svc-btn" id="mob-svc-btn">Services <svg class="mob-svc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="mob-svc-sub" id="mob-svc-sub">
-        <a href="services.html">Marketing</a>
-        <a href="staff-augmentation.html">Staff Augmentation</a>
-        <a href="offshore-accounting.html" class="active">Finance Operations</a>
-      </div>
-      <a href="process.html" class="mob-nav-link">Process <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <a href="case-studies.html" class="mob-nav-link">Case Studies <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <a href="about.html" class="mob-nav-link">About <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <a href="contact.html" class="mob-nav-link">Contact <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-    </nav>
-    <div class="mob-footer">
-      <a href="contact.html" class="btn-gold" style="justify-content:center;">Request a Proposal</a>
-      <span class="mob-offices">London &nbsp;·&nbsp; New Delhi</span>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-in">
+<a class="logo" href="index.html"><svg width="212" height="42" viewBox="0 0 212 42" fill="none" role="img" aria-label="Resonant Finance Operations"><text x="0" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="22" font-weight="700" fill="#fff">Resonant</text><path d="M0 30L40 30L44 24L49 33L54 19L59 30L165 30" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="169" cy="30" r="2.5" fill="#C9A96E"/><text x="0" y="41" font-family="'Plus Jakarta Sans',sans-serif" font-size="7" font-weight="600" fill="#C9A96E" letter-spacing="2.1">FINANCE OPERATIONS</text></svg></a>
+<nav class="links" aria-label="Main"><div class="drop"><a href="services.html">Services</a><div class="menu"><a href="services.html">All services</a><a href="virtual-cfo.html">Virtual CFO</a><a href="dedicated-accountants.html">Dedicated accountants</a><a href="accounting-firms.html">For accounting firms</a></div></div><a href="offshore-accounting.html" aria-current="page">Why India</a><a href="process.html">How it works</a><a href="case-studies.html">Case studies</a><a href="about.html">About</a><a class="btn" href="contact.html">Book a free call</a></nav>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<nav class="mob" id="mob" aria-label="Mobile"><a href="index.html">Home</a><a href="services.html">Services</a><a href="virtual-cfo.html" class="sub">Virtual CFO</a><a href="dedicated-accountants.html" class="sub">Dedicated accountants</a><a href="accounting-firms.html" class="sub">For accounting firms</a><a href="offshore-accounting.html" aria-current="page">Why India</a><a href="process.html">How it works</a><a href="case-studies.html">Case studies</a><a href="about.html">About</a><a class="btn" href="contact.html">Book a free call</a></nav>
+<main id="main">
+<div class="phero"><div class="wrap"><h1>Based in Gurugram. <em>Working worldwide.</em></h1><p class="lead">We are an Indian company with an Indian team, and we serve clients abroad from here. This page explains how that works, what stays with you and how your data is protected.</p><div class="btns"><a class="btn" href="contact.html">Book a free call</a></div></div></div>
+<section><div class="wrap"><div class="clock" style="margin-top:0">
+<div class="clock-h"><h2>Our working day and yours</h2></div>
+<div class="tz us" data-tz="Asia/Kolkata"><div><b>Gurugram, India</b><time></time></div><div class="track"><div class="bar" style="left:12.5%;width:37.5%">Our team</div><span class="now" hidden></span></div></div>
+<div class="tz" data-tz="Europe/London"><div><b>London</b><time></time></div><div class="track"><div class="bar" style="left:35.42%;width:37.5%">UK day</div><span class="now" hidden></span></div></div>
+<div class="tz" data-tz="America/New_York"><div><b>New York, Toronto</b><time></time></div><div class="track"><div class="bar" style="left:56.25%;width:37.5%">Eastern day</div><span class="now" hidden></span></div></div>
+<p class="small">Each bar is a 9:00 to 18:00 day in that city. UK clients share their morning with us. In New York and Toronto, what you send by evening is worked on overnight.</p>
+</div></div></section>
+<section class="band"><div class="wrap split">
+<div><h2>Why clients choose India</h2></div>
+<ul class="rows">
+<li><h3>Qualified people</h3><p>India trains a large number of accountants each year, many with experience of UK and US clients. Our accounting lead is a Chartered Accountant with five years at Deloitte.</p></li>
+<li><h3>Lower cost</h3><p>Salaries and overheads are lower than in London, New York or Toronto. You pay for skilled time without paying for a local office around it.</p></li>
+<li><h3>Useful hours</h3><p>UK teams can speak to us during their morning. North American teams hand work over in the evening and pick it up the next day.</p></li>
+<li><h3>Work in English</h3><p>Calls, emails, reports and documented procedures are all in English.</p></li>
+</ul></div></section>
+<section><div class="wrap split">
+<div><h2>How your data is protected</h2><p style="margin-top:18px">We agree these points with you in writing before anyone on our team opens your books.</p></div>
+<ul class="ticks">
+<li><strong>Confidentiality first.</strong> We sign an NDA, and our team members are bound by one too.</li>
+<li><strong>Data processing terms.</strong> Where UK or EU data protection law applies, we put a data processing agreement and the right transfer terms in place.</li>
+<li><strong>Access by role.</strong> Each person sees only the systems and records their work requires.</li>
+<li><strong>Your accounts, your control.</strong> You create our logins and can remove them at any time.</li>
+<li><strong>You release payments.</strong> We prepare payment runs. Approval stays with you.</li>
+</ul></div></section>
+<section class="band"><div class="wrap split even">
+<div><h2>What we do from India</h2><ul class="ticks" style="margin-top:24px"><li>Bookkeeping, payables and receivables</li><li>Month-end close and management reporting</li><li>Payroll processing and return preparation</li><li>Audit schedules and working papers</li><li>Forecasting and virtual CFO support</li></ul></div>
+<div><h2>What stays local</h2><ul class="ticks" style="margin-top:24px"><li>Statutory audit opinions</li><li>Filings that need a locally licensed signatory</li><li>Legal and formal tax opinions</li><li>Bank payment approvals</li></ul><p style="margin-top:18px">We work alongside your local accountant, auditor or tax adviser and give them what they need.</p></div>
+</div></section>
+<div class="cta"><div class="wrap"><div><h2>Meet the people who would do the work.</h2><p>Join a video call with our team in Gurugram and ask us anything about how this would run.</p></div><a class="btn dark" href="contact.html">Book a free call</a></div></div>
+</main>
+<footer><div class="wrap">
+<div class="fgrid">
+<div><svg width="212" height="42" viewBox="0 0 212 42" fill="none" role="img" aria-label="Resonant Finance Operations"><text x="0" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="22" font-weight="700" fill="#fff">Resonant</text><path d="M0 30L40 30L44 24L49 33L54 19L59 30L165 30" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="169" cy="30" r="2.5" fill="#C9A96E"/><text x="0" y="41" font-family="'Plus Jakarta Sans',sans-serif" font-size="7" font-weight="600" fill="#C9A96E" letter-spacing="2.1">FINANCE OPERATIONS</text></svg><p style="margin-top:20px;max-width:34ch">Accounting and finance operations from Gurugram, India, for businesses and accounting firms worldwide.</p></div>
+<div><h3>Services</h3><ul><li><a href="services.html">All services</a></li><li><a href="virtual-cfo.html">Virtual CFO</a></li><li><a href="dedicated-accountants.html">Dedicated accountants</a></li><li><a href="accounting-firms.html">For accounting firms</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="offshore-accounting.html">Why India</a></li><li><a href="process.html">How it works</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div class="contact"><h3>Contact</h3><a href="mailto:aman@resonantmediasolutions.com" style="overflow-wrap:anywhere">aman@resonantmediasolutions.com</a><br><a href="tel:+12026883949">+1 202 688 3949 (US number)</a><br><a href="tel:+918979399868">+91 8979 399 868 (India)</a><br><a href="https://linkedin.com/company/resonantmediasolutions">LinkedIn</a></div>
 </div>
-
-<!-- CREDENTIAL BAR -->
-<div class="cred-bar" style="margin-top:68px;">
-  <div class="container">
-    <div class="cred-inner">
-      <div class="cred-item"><div class="cred-dot"></div>Finance Operations Partner for Investment Firms &amp; B2B Scale-Ups</div>
-      <div class="cred-item"><div class="cred-dot"></div>Management Company Reporting</div>
-      <div class="cred-item"><div class="cred-dot"></div>Audit-Ready Financial Records</div>
-      <div class="cred-item"><div class="cred-dot"></div>London · New Delhi</div>
-    </div>
-  </div>
-</div>
-
-<!-- HERO -->
-<div class="page-hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="container">
-    <div style="max-width:980px;">
-      <div class="rule-gold hero-anim ha1"></div>
-      <div class="eyebrow hero-anim ha1" style="margin-bottom:20px;">Resonant Finance Operations</div>
-      <h1 style="font-size:clamp(46px,7vw,100px);font-weight:300;line-height:.92;letter-spacing:-.025em;margin-bottom:36px;" class="hero-anim ha2">
-        Your numbers.<br><em style="color:var(--gold);">Always right.</em><br>Always on time.
-      </h1>
-      <p style="font-size:16px;color:var(--g1);max-width:620px;line-height:1.9;margin-bottom:14px;" class="hero-anim ha3">
-        We are not an accounting firm. We are a dedicated finance operations partner — built for investment firms, management companies, and scaling B2B organisations that need more than a bookkeeper.
-      </p>
-      <p style="font-size:14px;color:var(--g2);max-width:580px;line-height:1.85;margin-bottom:40px;" class="hero-anim ha3">
-        Structured monthly processes. Investor-grade reporting. Audit-ready records. A finance function your leadership team can rely on — every single reporting cycle.
-      </p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;" class="hero-anim ha4">
-        <a href="contact.html" class="btn-gold">Request a Proposal <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        <a href="#model" class="btn-outline">See How We Work</a>
-      </div>
-    </div>
-
-    <!-- THREE PRINCIPLES -->
-    <div class="principle-strip reveal" style="margin-top:80px;">
-      <div class="ps-cell">
-        <div class="ps-num">01 &nbsp;·&nbsp; Reliability</div>
-        <h3 class="ps-title">Accurate, reviewed, and dependable — every reporting cycle.</h3>
-        <p class="ps-body">Every financial deliverable is prepared, reviewed, and signed off before it reaches you. No shortcuts. No inconsistencies.</p>
-      </div>
-      <div class="ps-cell">
-        <div class="ps-num">02 &nbsp;·&nbsp; Visibility</div>
-        <h3 class="ps-title">Management reporting that supports real decisions.</h3>
-        <p class="ps-body">Timely, structured financial information that gives leadership the clarity to make confident operational and strategic decisions.</p>
-      </div>
-      <div class="ps-cell">
-        <div class="ps-num">03 &nbsp;·&nbsp; Scalability</div>
-        <h3 class="ps-title">Finance processes that grow with your organisation.</h3>
-        <p class="ps-body">Whether you are managing one entity or expanding a portfolio, our operating model is designed to scale without compromising quality or control.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- WHO WE SERVE -->
-<section>
-  <div class="container">
-    <div style="margin-bottom:56px;" class="reveal">
-      <span class="eyebrow">Who We Work With</span>
-      <h2 style="font-size:clamp(34px,4vw,56px);font-weight:300;margin-top:12px;line-height:1.08;">We serve organisations where<br><em>financial accuracy is non-negotiable.</em></h2>
-    </div>
-    <div class="icp-grid">
-      <div class="icp-card reveal">
-        <div style="width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:22px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        </div>
-        <h3 class="icp-title">Investment Firms &amp; Management Companies</h3>
-        <p class="icp-body">You operate a management company structure with portfolio investments. You need consistent monthly accounting, reliable management reporting, and financial records that are audit-ready at any point in the year.</p>
-        <div class="icp-tag"><span>→</span> Management accounts · Portfolio reporting · Audit support</div>
-      </div>
-      <div class="icp-card reveal d1">
-        <div style="width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:22px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        </div>
-        <h3 class="icp-title">B2B Scale-Ups at Growth Stage</h3>
-        <p class="icp-body">You have outgrown your existing accounting setup. Your leadership team makes decisions on financial information that is often late, incomplete, or inconsistent. You need a structured finance function, not another freelancer.</p>
-        <div class="icp-tag"><span>→</span> Financial operations · Reporting cadence · CFO advisory</div>
-      </div>
-      <div class="icp-card reveal d2">
-        <div style="width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:22px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <h3 class="icp-title">Multi-Entity &amp; Complex Structures</h3>
-        <p class="icp-body">You have multiple entities — UK, US, or international — with consolidated reporting requirements. You need a finance partner who understands multi-entity structures, not a generalist who will learn on your time.</p>
-        <div class="icp-tag"><span>→</span> Multi-entity · Consolidation · Investor packs</div>
-      </div>
-    </div>
-    <div style="margin-top:1px;background:var(--g4);border:1px solid var(--border);border-top:none;padding:24px 32px;">
-      <p style="font-size:12px;color:var(--g2);text-align:center;">We work with organisations generating £50K+ / month. If you are at that stage and lack a structured finance function — we should talk.</p>
-    </div>
-  </div>
-</section>
-
-<!-- OPERATING MODEL -->
-<section id="model" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;" class="reveal">
-      <div style="position:sticky;top:104px;">
-        <span class="eyebrow">The Resonant Finance Operating Model™</span>
-        <h2 style="font-size:clamp(30px,3.5vw,48px);font-weight:300;margin-top:14px;line-height:1.1;">Built for reliability.<br><em>Designed to scale.</em></h2>
-        <p style="font-size:13px;color:var(--g1);line-height:1.85;margin-top:18px;margin-bottom:28px;">Reliable financial reporting is not the result of individual effort — it is the outcome of disciplined systems, structured reviews, and consistent execution.</p>
-        <a href="contact.html" class="btn-outline">Request a Proposal <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="model-grid" style="border:none;gap:1px;background:var(--border);">
-        <div class="model-card reveal">
-          <div class="model-num">01</div>
-          <h3 class="model-title">Onboarding &amp; Finance Assessment</h3>
-          <p class="model-body">We begin by mapping your current finance structure, reporting requirements, and key stakeholders — establishing a clear operational framework before any work begins.</p>
-          <ul class="model-list">
-            <li>Chart of accounts &amp; systems review</li>
-            <li>Reporting calendar setup</li>
-            <li>Responsibility matrix</li>
-          </ul>
-        </div>
-        <div class="model-card reveal d1">
-          <div class="model-num">02</div>
-          <h3 class="model-title">Monthly Finance Operations</h3>
-          <p class="model-body">Day-to-day finance management executed to a documented process — ledger maintenance, reconciliations, AP/AR, and month-end close, every cycle without exception.</p>
-          <ul class="model-list">
-            <li>GL maintenance &amp; journal entries</li>
-            <li>Bank &amp; balance sheet reconciliations</li>
-            <li>AP &amp; AR management</li>
-          </ul>
-        </div>
-        <div class="model-card reveal d2">
-          <div class="model-num">03</div>
-          <h3 class="model-title">Financial Review &amp; Quality Assurance</h3>
-          <p class="model-body">Every deliverable passes a structured two-level review before it reaches you. Completeness, accuracy, reconciliation checks, and exception identification — built in, not bolted on.</p>
-          <ul class="model-list">
-            <li>Two-level sign-off process</li>
-            <li>Exception &amp; variance review</li>
-            <li>Zero unreviewed submissions</li>
-          </ul>
-        </div>
-        <div class="model-card reveal">
-          <div class="model-num">04</div>
-          <h3 class="model-title">Management &amp; Investor Reporting</h3>
-          <p class="model-body">Decision-ready financial reports delivered on schedule — P&amp;L, Balance Sheet, Cash Flow, KPI reporting, and management commentary aligned to your reporting calendar.</p>
-          <ul class="model-list">
-            <li>Monthly management accounts</li>
-            <li>Investor &amp; board reporting packs</li>
-            <li>Variance analysis &amp; commentary</li>
-          </ul>
-        </div>
-        <div class="model-card reveal d1">
-          <div class="model-num">05</div>
-          <h3 class="model-title">Audit Coordination &amp; Compliance</h3>
-          <p class="model-body">We maintain audit-ready documentation throughout the year, coordinating with your appointed audit firm to make the audit process smoother and less disruptive. We do not provide audit opinions.</p>
-          <ul class="model-list">
-            <li>Audit schedules &amp; working papers</li>
-            <li>Auditor query responses</li>
-            <li>Year-round readiness</li>
-          </ul>
-        </div>
-        <div class="model-card reveal d2">
-          <div class="model-num">06</div>
-          <h3 class="model-title">Continuous Improvement</h3>
-          <p class="model-body">Every engagement is reviewed quarterly. We evaluate reporting effectiveness, strengthen controls, refine workflows, and ensure the finance operation scales as your organisation grows.</p>
-          <ul class="model-list">
-            <li>Quarterly strategic review</li>
-            <li>Process &amp; control optimisation</li>
-            <li>Portfolio growth scalability</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FLOW DIAGRAM + SCOPE -->
-<section>
-  <div class="container">
-    <div class="two-col reveal">
-      <!-- Left: Flow -->
-      <div class="two-col-panel">
-        <span class="eyebrow">The Finance Operations Cycle</span>
-        <h2 style="font-size:clamp(28px,3vw,42px);font-weight:300;margin-top:12px;margin-bottom:36px;line-height:1.15;">From transactions<br><em>to confident decisions.</em></h2>
-        <div class="flow-chain">
-          <div class="flow-node">
-            <div class="flow-node-num">01</div>
-            <div><div class="flow-node-label">Transactions</div><div class="flow-node-sub">Source documents · Bank data · Invoices</div></div>
-          </div>
-          <div class="flow-arrow"></div>
-          <div class="flow-node">
-            <div class="flow-node-num">02</div>
-            <div><div class="flow-node-label">Monthly Close</div><div class="flow-node-sub">Processing · Reconciliation · Journal entries</div></div>
-          </div>
-          <div class="flow-arrow"></div>
-          <div class="flow-node">
-            <div class="flow-node-num">03</div>
-            <div><div class="flow-node-label">Financial Review</div><div class="flow-node-sub">Quality assurance · Two-level sign-off</div></div>
-          </div>
-          <div class="flow-arrow"></div>
-          <div class="flow-node">
-            <div class="flow-node-num">04</div>
-            <div><div class="flow-node-label">Management Reports</div><div class="flow-node-sub">P&amp;L · Balance Sheet · Cash Flow · KPIs</div></div>
-          </div>
-          <div class="flow-arrow"></div>
-          <div class="flow-node">
-            <div class="flow-node-num">05</div>
-            <div><div class="flow-node-label">Investor Reporting</div><div class="flow-node-sub">Board packs · Stakeholder communications</div></div>
-          </div>
-          <div class="flow-arrow"></div>
-          <div class="flow-node">
-            <div class="flow-node-num">06</div>
-            <div><div class="flow-node-label">Audit Support</div><div class="flow-node-sub">Working papers · Auditor coordination</div></div>
-          </div>
-          <div class="flow-arrow gold-arrow"></div>
-          <div class="flow-node highlight">
-            <div class="flow-node-num">✓</div>
-            <div><div class="flow-node-label">Confident Decisions</div><div class="flow-node-sub">Leadership clarity · Strategic growth</div></div>
-          </div>
-        </div>
-      </div>
-      <!-- Right: Scope -->
-      <div class="two-col-panel" style="background:var(--surface);">
-        <span class="eyebrow">Scope of Service</span>
-        <h2 style="font-size:clamp(28px,3vw,42px);font-weight:300;margin-top:12px;margin-bottom:36px;line-height:1.15;">Everything your finance<br><em>function needs.</em></h2>
-        <table class="scope-table">
-          <tr>
-            <td>Bookkeeping</td>
-            <td>General Ledger maintenance, journal entries, chart of accounts management, daily/weekly transaction processing</td>
-          </tr>
-          <tr>
-            <td>Bank Reconciliation</td>
-            <td>Full reconciliation of all bank accounts and credit facilities, balance sheet reconciliations</td>
-          </tr>
-          <tr>
-            <td>AP &amp; AR</td>
-            <td>Invoice processing, supplier payment scheduling, customer invoicing, aging reports, collections support</td>
-          </tr>
-          <tr>
-            <td>Month-End Close</td>
-            <td>Structured close process following a documented internal checklist, with review sign-off before completion</td>
-          </tr>
-          <tr>
-            <td>Management Reporting</td>
-            <td>Monthly P&amp;L, Balance Sheet, Cash Flow Statement, KPI reporting, variance analysis and management commentary</td>
-          </tr>
-          <tr>
-            <td>Quarterly Reporting</td>
-            <td>Board and investor reporting packs, supporting schedules, and audit-ready working papers</td>
-          </tr>
-          <tr>
-            <td>Audit Coordination</td>
-            <td>Preparation of audit schedules, coordination with external auditors, response to auditor queries</td>
-          </tr>
-          <tr>
-            <td>Governance &amp; Reviews</td>
-            <td>Monthly operational review meetings, quarterly strategic review, continuous improvement planning</td>
-          </tr>
-        </table>
-        <div style="margin-top:28px;padding:20px 24px;background:var(--g4);border-left:2px solid var(--gold);">
-          <p style="font-size:11px;color:var(--g2);line-height:1.7;">Additional services — payroll, CFO advisory, multi-entity consolidation, financial modelling — are available as extensions to any engagement and priced collaboratively based on scope.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DELIVERY GOVERNANCE -->
-<section style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div class="container">
-    <div style="margin-bottom:52px;" class="reveal">
-      <span class="eyebrow">Delivery Governance</span>
-      <h2 style="font-size:clamp(34px,4vw,54px);font-weight:300;margin-top:12px;line-height:1.08;">Structure and accountability,<br><em>built into every engagement.</em></h2>
-    </div>
-    <div class="gov-grid reveal">
-      <div class="gov-cell">
-        <div class="gov-step">Stage 1</div>
-        <h3 class="gov-title">Preparation</h3>
-        <p class="gov-body">Assigned finance professional completes all accounting work against documented internal procedures and the agreed reporting calendar.</p>
-      </div>
-      <div class="gov-cell">
-        <div class="gov-step">Stage 2</div>
-        <h3 class="gov-title">Engagement Lead Review</h3>
-        <p class="gov-body">Your Engagement Lead reviews every deliverable for completeness, accuracy, and consistency before it progresses further.</p>
-      </div>
-      <div class="gov-cell">
-        <div class="gov-step">Stage 3</div>
-        <h3 class="gov-title">Exception Review</h3>
-        <p class="gov-body">Where required, a senior-level exception review is conducted to address variances, anomalies, or complex reporting considerations.</p>
-      </div>
-      <div class="gov-cell">
-        <div class="gov-step">Stage 4</div>
-        <h3 class="gov-title">Submission to Client</h3>
-        <p class="gov-body">Only after all review stages are complete is the deliverable submitted to your team — with full documentation and a concise commentary where applicable.</p>
-      </div>
-    </div>
-    <div style="margin-top:1px;background:var(--black);border:1px solid var(--border);border-top:none;padding:28px 36px;display:flex;gap:48px;flex-wrap:wrap;align-items:center;">
-      <div style="display:flex;align-items:center;gap:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span style="font-size:11px;color:var(--g1);">Signed NDA with all team members</span></div>
-      <div style="display:flex;align-items:center;gap:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span style="font-size:11px;color:var(--g1);">Role-based access · minimum data exposure</span></div>
-      <div style="display:flex;align-items:center;gap:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:11px;color:var(--g1);">Dedicated engagement lead — single point of contact</span></div>
-      <div style="display:flex;align-items:center;gap:10px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span style="font-size:11px;color:var(--g1);">Business continuity — team-based delivery, not single-person dependency</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PULL QUOTE -->
-<section style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="reveal">
-      <div class="pull-quote">
-        <blockquote>"Our objective is simple: to become a trusted extension of your finance function — enabling your leadership team to focus on growth while knowing the financial operations are structured, dependable, and professionally managed."</blockquote>
-        <div style="display:flex;align-items:center;gap:16px;">
-          <div style="width:32px;height:1px;background:var(--gold);"></div>
-          <div>
-            <div style="font-size:13px;font-weight:500;color:var(--white);">Aman Sharma</div>
-            <div style="font-size:11px;color:var(--g2);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;">Founder — Resonant Finance Operations</div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <span class="eyebrow">Our Commercial Philosophy</span>
-        <p style="font-size:15px;color:var(--g1);line-height:1.9;margin-top:16px;margin-bottom:20px;">We believe commercial relationships should be transparent, predictable, and aligned with long-term partnership — not transactional service delivery.</p>
-        <p style="font-size:14px;color:var(--g2);line-height:1.85;margin-bottom:28px;">Trust is not built through presentations. It is built through consistent execution, proactive communication, and the kind of financial accuracy that lets your leadership team make decisions with confidence.</p>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;align-items:center;gap:12px;"><div style="width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;"></div><span style="font-size:12px;color:var(--g1);">12-month engagement · no rolling uncertainty</span></div>
-          <div style="display:flex;align-items:center;gap:12px;"><div style="width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;"></div><span style="font-size:12px;color:var(--g1);">No hourly billing · no scope creep surprises</span></div>
-          <div style="display:flex;align-items:center;gap:12px;"><div style="width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;"></div><span style="font-size:12px;color:var(--g1);">Additional services scoped and agreed in writing before commencement</span></div>
-          <div style="display:flex;align-items:center;gap:12px;"><div style="width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;"></div><span style="font-size:12px;color:var(--g1);">Quarterly strategic reviews — your partnership should always be improving</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NEXT STEPS -->
-<section>
-  <div class="container">
-    <div style="margin-bottom:52px;" class="reveal">
-      <span class="eyebrow">How We Begin</span>
-      <h2 style="font-size:clamp(34px,4vw,56px);font-weight:300;margin-top:12px;line-height:1.08;">From first conversation<br><em>to fully operational.</em></h2>
-    </div>
-    <div class="proc-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);">
-      <div style="background:var(--black);padding:36px 30px;" class="reveal">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--g3);line-height:1;margin-bottom:18px;">01</div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--white);margin-bottom:10px;">Initial Conversation</h3>
-        <p style="font-size:12px;color:var(--g1);line-height:1.85;">We understand your current finance structure, reporting requirements, and what a successful long-term partnership looks like for your organisation.</p>
-      </div>
-      <div style="background:var(--black);padding:36px 30px;" class="reveal d1">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--g3);line-height:1;margin-bottom:18px;">02</div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--white);margin-bottom:10px;">Proposal &amp; Scope</h3>
-        <p style="font-size:12px;color:var(--g1);line-height:1.85;">We prepare a tailored engagement proposal — scope, pricing, governance structure, and a 90-day implementation roadmap specific to your organisation.</p>
-      </div>
-      <div style="background:var(--black);padding:36px 30px;" class="reveal d2">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--g3);line-height:1;margin-bottom:18px;">03</div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--white);margin-bottom:10px;">Agreement &amp; Access</h3>
-        <p style="font-size:12px;color:var(--g1);line-height:1.85;">NDA, Statement of Work, and MSA signed. Secure system access granted. Kick-off meeting with your dedicated Engagement Lead and finance team.</p>
-      </div>
-      <div style="background:var(--black);padding:36px 30px;" class="reveal d3">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--g3);line-height:1;margin-bottom:18px;">04</div>
-        <h3 style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--white);margin-bottom:10px;">Fully Operational</h3>
-        <p style="font-size:12px;color:var(--g1);line-height:1.85;">Within 90 days, your finance function is running to a documented process — consistent reporting, structured review cycles, and a partnership built for the long term.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<div class="cta-band reveal">
-  <div>
-    <h2>Ready to build a finance function<br>your leadership team can rely on?</h2>
-    <p style="font-size:14px;color:rgba(0,0,0,.6);margin-top:12px;font-family:'Plus Jakarta Sans',sans-serif;">We work with a select number of organisations. Engagements begin with a conversation.</p>
-  </div>
-  <a href="contact.html" class="btn-black">Request a Proposal <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-</div>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-inner">
-    <a href="index.html" class="logo"><svg width="24" height="24" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" fill="#C9A96E"/><path d="M8 24V8h9.333C19.807 8 22 10.193 22 12.889c0 1.872-1.04 3.506-2.587 4.334L22.5 24H18.7l-2.7-6.222H11.5V24H8zm3.5-9.333h5.778c.736 0 1.333-.597 1.333-1.334 0-.736-.597-1.333-1.333-1.333H11.5v2.667z" fill="#000"/></svg><span class="logo-text" style="font-size:12px;">Resonant</span></a>
-    <span class="f-copy">© 2025 Resonant Media Solutions Ltd. · London · New Delhi</span>
-    <div>
-      <a href="services.html" class="f-link">Services</a>
-      <a href="staff-augmentation.html" class="f-link">Staff Augmentation</a>
-      <a href="contact.html" class="f-link">Contact</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  const io=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('in');io.unobserve(el.target);}});},{threshold:.06,rootMargin:'0px 0px -28px 0px'});
-  document.querySelectorAll('.reveal,.reveal-l').forEach(el=>io.observe(el));
-</script>
-<script src="js/mobile-nav.js"></script>
-<script src="js/anim.js"></script>
+<p class="legal">© 2026 Resonant Media Solutions, Gurugram, Haryana, India. Resonant Finance Operations is the accounting and finance service of Resonant Media Solutions. <a class="text-link" href="privacy.html">Privacy notice</a></p>
+</div></footer>
+<script src="js/site.js" defer></script>
 </body>
 </html>

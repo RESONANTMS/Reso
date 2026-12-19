@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/staff-augmentation", "destination": "/dedicated-accountants", "permanent": true },
+    { "source": "/staff-augmentation.html", "destination": "/dedicated-accountants", "permanent": true }
+  ]
 }
