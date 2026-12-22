@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   /* Web app address of the Resonant Lead Tracker sheet (see site-src/lead-sheet.gs). Empty = email only. */
-  var SHEET_URL = '';
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyK1kaXv_GuoiAQdQOWSLEeJnyaJGiZZjLSxrL0J6T1luPBUmB8ce5RfVjvVwHUZEuFqQ/exec';
   var burger = document.getElementById('burger'), mob = document.getElementById('mob');
   function setMenu(open) {
     mob.classList.toggle('open', open);
